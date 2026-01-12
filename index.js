@@ -12,10 +12,52 @@ const alumni = [
 ];
 
 // Questions 1-7 (using animals array)
+const pluralize = (arr) => arr.map(word => word + 's');
+
+const uppercase = (arr) =>
+  arr.map(word => word[0].toUpperCase() + word.slice(1));
+
+const longWords = (arr) => arr.filter(word => word.length > 3);
+
+const oddLength = (arr) => arr.filter(word => word.length % 2 !== 0);
+
+const longToShort = (arr) =>
+  [...arr].sort((a, b) => b.length - a.length);
+
+const noVowel = (arr) =>
+  arr.map(word => word.replace(/[aeiou]/gi, 'x'));
+
+const allFour = (arr) => arr.every(word => word.length === 4);
 
 // Questions 8-9 (using numbers array)
+const sum = (arr) => arr.reduce((total, num) => total + num, 0);
+
+const evenNumbers = (arr) => arr.filter(num => num % 2 === 0);
 
 // Questions 10-15 (using alumni array)
+const oddJob = (arr) =>
+  arr.filter(person => person.job.length % 2 !== 0);
+
+const updateLanguage = (arr) =>
+  arr.map(person =>
+    person.language === 'JavaScript'
+      ? { ...person, language: 'ES6' }
+      : person
+  );
+
+const orderedAlumni = (arr) =>
+  [...arr].sort((a, b) => b.age - a.age);
+
+const averageAge = (arr) => {
+  const total = arr.reduce((sum, person) => sum + person.age, 0);
+  return Math.round(total / arr.length);
+};
+
+const ninetiesBabies = (arr) =>
+  arr.filter(person => person.age > 25);
+
+const allUseJavaScript = (arr) =>
+  arr.every(person => person.language === 'JavaScript');
 
 
 // Test the functions
